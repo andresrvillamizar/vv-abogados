@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villamizar &amp; Velandia Asociados — Defensa Legal Vehicular Colombia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{
+            --bg:#080c14;--bg2:#0d1220;--gold:#c9a84c;--gold-l:#e2c06e;--gold-d:#9a7a32;
+            --text:#e8e4dc;--muted:#8a8680;--white:#fff;--card:#111827;
+            --border:rgba(201,168,76,.18);--red:#c0392b;
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px}
+
+        /* NAV */
+        #header{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+        #header.scrolled{background:rgba(8,12,20,.93);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--border)}
+        nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+        .logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+        .logo-vv{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--gold);letter-spacing:.05em}
+        .logo-text{font-size:.62rem;font-weight:600;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
+        .nav-links{display:flex;list-style:none;gap:1.8rem}
+        .nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
+        .nav-links a:hover{color:var(--gold)}
+        .btn-nav{background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.45rem 1.1rem;cursor:pointer;transition:all .3s}
+        .btn-nav:hover{background:var(--gold);color:var(--bg)}
+        .menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.35rem;cursor:pointer}
+        .nav-mobile{display:none;list-style:none;flex-direction:column;padding:.8rem 0;border-top:1px solid var(--border)}
+        .nav-mobile.open{display:flex}
+        .nav-mobile li a{display:block;padding:.65rem 0;color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .3s}
+        .nav-mobile li a:hover{color:var(--gold)}
+
+        /* HERO */
+        .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;display:flex;align-items:center}
+        .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?auto=format&fit=crop&w=1920&q=80');background-size:cover;background-position:center center;transform:scale(1.12);will-change:transform}
+        .hero-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,12,20,.97) 0%,rgba(8,12,20,.88) 40%,rgba(8,12,20,.65) 100%)}
+        .hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(201,168,76,.07) 0%,transparent 60%)}
+        .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 560px;gap:3rem;align-items:stretch;width:100%;height:100%;padding:4.5rem 6% 3rem}
+        .hero-content{display:flex;flex-direction:column;justify-content:center}
+        .hero-content{text-align:left}
+        .hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.35);padding:.38rem 1rem;margin-bottom:2rem;opacity:0;transform:translateY(20px);animation:fadeUp .8s ease .2s forwards}
+        h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5.5vw,4.6rem);font-weight:700;line-height:1.08;color:var(--white);margin-bottom:1.5rem;opacity:0;transform:translateY(30px);animation:fadeUp .9s ease .4s forwards}
+        h1 em{font-style:italic;color:var(--gold)}
+        .hero-sub{font-size:.98rem;color:rgba(232,228,220,.7);max-width:440px;margin:0 0 2.6rem;line-height:1.8;opacity:0;transform:translateY(20px);animation:fadeUp .9s ease .6s forwards}
+        .hero-actions{display:flex;align-items:center;justify-content:flex-start;gap:1.4rem;flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:fadeUp .9s ease .8s forwards}
+        .cta-main{display:inline-flex;align-items:center;gap:.55rem;background:var(--gold);color:#080c14;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;padding:.88rem 1.9rem;cursor:pointer;transition:all .3s}
+        .cta-main:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,168,76,.3)}
+        .cta-ghost{font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(138,134,128,.35);padding-bottom:2px;transition:color .3s,border-color .3s}
+        .cta-ghost:hover{color:var(--gold);border-color:var(--gold)}
+        .hero-map-panel{opacity:0;animation:fadeIn 1s ease 1s forwards;border:1px solid rgba(201,168,76,.3);background:rgba(6,9,15,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;display:flex;flex-direction:column}
+        .hero-map-head{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border-bottom:1px solid rgba(201,168,76,.15);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);flex-shrink:0}
+        .hero-map-panel iframe{width:100%;height:auto;min-height:300px;display:block;filter:grayscale(20%) brightness(.78) contrast(1.08);flex:1}
+        .hero-map-foot{display:block;text-align:center;padding:.55rem;background:rgba(201,168,76,.07);border-top:1px solid rgba(201,168,76,.12);font-size:.65rem;color:var(--gold);text-decoration:none;letter-spacing:.06em;transition:background .3s;flex-shrink:0}
+        .hero-map-foot:hover{background:rgba(201,168,76,.15)}
+        @media(max-width:960px){.hero-map-panel{display:none}.hero-inner{grid-template-columns:1fr;padding:0 6%}.hero-content{text-align:center}.hero-sub{margin:0 auto 2.4rem}.hero-actions{justify-content:center}}
+        .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--muted);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;opacity:0;animation:fadeIn 1s ease 1.3s forwards;z-index:3}
+        .scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--gold-d),transparent);animation:scrollPulse 2s ease-in-out infinite}
+
+        /* ALERTA */
+        .alerta{background:#160a08;border-top:1px solid rgba(192,57,43,.25);border-bottom:1px solid rgba(192,57,43,.25);padding:1.1rem 5%}
+        .alerta-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:1.4rem;flex-wrap:wrap}
+        .alerta-icon{display:flex;align-items:center;justify-content:center;color:#e74c3c;animation:pulse 2s infinite;flex-shrink:0}
+        .fp span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(201,168,76,.25);color:var(--gold);flex-shrink:0}
+        .alerta p{font-size:.88rem;line-height:1.5;flex:1;min-width:240px}
+        .alerta strong{color:var(--white)}
+        .cta-alerta{background:var(--red);color:#fff;border:none;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1.3rem;cursor:pointer;white-space:nowrap;transition:background .3s}
+        .cta-alerta:hover{background:#e74c3c}
+
+        /* SHARED */
+        .container{max-width:1200px;margin:0 auto;padding:0 5%}
+        .section-tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+        .section-hd{text-align:center;margin-bottom:3.8rem}
+        .section-hd h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;color:var(--white);line-height:1.18;margin-bottom:.9rem}
+        .section-hd p{color:var(--muted);font-size:.96rem;max-width:480px;margin:0 auto}
+        .section-hd.light h2,.section-hd.light p{color:var(--white)}
+
+        /* SERVICIOS */
+        .servicios{padding:7.5rem 0;background:var(--bg)}
+        .servicios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+        .scard{background:var(--card);border:1px solid var(--border);overflow:hidden;position:relative;transition:transform .4s,box-shadow .4s,border-color .4s;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s,box-shadow .4s,border-color .4s}
+        .scard.vis{opacity:1;transform:translateY(0)}
+        .scard::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s}
+        .scard:hover::after{transform:scaleX(1)}
+        .scard:hover{transform:translateY(-6px)!important;box-shadow:0 22px 44px rgba(0,0,0,.45);border-color:var(--gold-d)}
+        .scard.feat{background:linear-gradient(150deg,#111827,#161d2e);border-color:var(--gold-d)}
+        .scard.feat::after{transform:scaleX(1)}
+        .scard-img{width:100%;height:155px;object-fit:cover;display:block;filter:brightness(.65);transition:filter .5s}
+        .scard:hover .scard-img{filter:brightness(.82)}
+        .scard-body{padding:1.8rem 1.8rem 2rem}
+        .sc-num{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;color:rgba(201,168,76,.1);line-height:1;margin-bottom:.7rem}
+        .sc-feat-badge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:.22rem .7rem;margin-bottom:.7rem}
+        .sc-icon{color:var(--gold);margin-bottom:1rem}
+        .scard h3{font-family:'Cormorant Garamond',serif;font-size:1.42rem;font-weight:700;color:var(--white);margin-bottom:.65rem}
+        .scard p{font-size:.87rem;color:var(--muted);line-height:1.72}
+        .sc-line{width:2rem;height:1px;background:var(--gold-d);margin-top:1.4rem}
+
+        /* BANCOS */
+        .bancos{padding:5rem 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+        .bancos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1.2rem;max-width:880px;margin:0 auto}
+        .banco{display:flex;flex-direction:column;align-items:center;gap:.65rem;padding:1.4rem 1rem;border:1px solid var(--border);background:rgba(255,255,255,.02);transition:border-color .3s,background .3s,transform .3s;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .3s,background .3s}
+        .banco.vis{opacity:1;transform:translateY(0)}
+        .banco:hover{border-color:var(--gold-d);background:rgba(201,168,76,.05);transform:translateY(-4px)!important}
+        .banco-logo{width:100%;height:70px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px;padding:.7rem}
+        .banco-logo img{width:54px;height:54px;object-fit:contain;border-radius:6px}
+        .banco-fb{display:none;font-weight:700;font-size:.8rem;color:#444;text-align:center;letter-spacing:.02em}
+        .banco span{font-size:.72rem;font-weight:600;letter-spacing:.05em;color:var(--muted);text-align:center;line-height:1.3;text-transform:uppercase}
+        .bancos-note{text-align:center;margin-top:2.2rem;font-size:.82rem;color:var(--muted);font-style:italic}
+
+        /* PROCESO */
+        .proceso{padding:8rem 0;position:relative;overflow:hidden;background:#06090f}
+        .proceso-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1589578527966-fdac0f44566c?auto=format&fit=crop&w=1920&q=80');background-size:cover;background-position:center 30%;filter:grayscale(30%) brightness(.18);pointer-events:none}
+        .proceso::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,9,15,.6) 0%,rgba(6,9,15,.45) 50%,rgba(6,9,15,.7) 100%);z-index:1;pointer-events:none}
+        .proceso::after{content:'';position:absolute;bottom:-80px;left:50%;transform:translateX(-50%);width:700px;height:350px;background:radial-gradient(ellipse,rgba(201,168,76,.09) 0%,transparent 68%);pointer-events:none;z-index:1}
+        .proceso-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:.5rem;position:relative;z-index:1}
+        .pstep{background:rgba(8,12,20,.75);border:1px solid var(--border);padding:2.8rem 2.4rem 2.4rem;position:relative;overflow:hidden;opacity:0;transform:translateY(44px);transition:opacity .7s,transform .7s,border-color .4s,box-shadow .4s}
+        .pstep.vis{opacity:1;transform:translateY(0)}
+        .pstep:hover{border-color:rgba(201,168,76,.4);box-shadow:0 0 50px rgba(201,168,76,.07),0 24px 48px rgba(0,0,0,.35)}
+        .pstep-num{position:absolute;top:-2rem;right:-0.8rem;font-family:'Cormorant Garamond',serif;font-size:9rem;font-weight:700;color:rgba(201,168,76,.055);line-height:1;pointer-events:none;user-select:none;transition:color .5s}
+        .pstep:hover .pstep-num{color:rgba(201,168,76,.11)}
+        .pstep-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin-bottom:1.8rem}
+        .pstep-tag::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;box-shadow:0 0 6px rgba(201,168,76,.6)}
+        .pstep-icon{width:54px;height:54px;border:1px solid rgba(201,168,76,.22);display:flex;align-items:center;justify-content:center;color:var(--gold);margin-bottom:1.8rem;transition:background .35s,border-color .35s,transform .35s}
+        .pstep:hover .pstep-icon{background:rgba(201,168,76,.1);border-color:var(--gold-d);transform:scale(1.06)}
+        .pstep h3{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:700;color:var(--white);margin-bottom:.85rem;line-height:1.18}
+        .pstep-desc{font-size:.87rem;color:var(--muted);line-height:1.78}
+        .pstep-footer{display:flex;align-items:center;gap:.55rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(201,168,76,.1);font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+        .pstep-footer-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse 2s infinite}
+        .pstep-footer em{color:var(--gold-l);font-style:normal}
+
+        /* NOSOTROS */
+        .nosotros{padding:7.5rem 0;background:var(--bg);overflow:hidden}
+        .nosotros-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+        .nos-txt{opacity:0;transform:translateX(-38px);transition:opacity .8s,transform .8s}
+        .nos-txt.vis{opacity:1;transform:translateX(0)}
+        .nos-txt h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;color:var(--white);line-height:1.2;margin:1rem 0 1.4rem}
+        .nos-txt > p{color:var(--muted);font-size:.93rem;line-height:1.82;margin-bottom:1.9rem}
+        .ventajas{list-style:none;display:flex;flex-direction:column;gap:1.1rem}
+        .ventajas li{display:flex;gap:.9rem;align-items:flex-start}
+        .v-check{width:22px;height:22px;background:rgba(201,168,76,.12);border:1px solid var(--gold-d);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--gold);flex-shrink:0;margin-top:2px}
+        .ventajas li strong{display:block;font-size:.87rem;color:var(--white);margin-bottom:.18rem}
+        .ventajas li span{font-size:.8rem;color:var(--muted)}
+        .nos-vis{opacity:0;transform:translateX(38px);transition:opacity .8s .18s,transform .8s .18s}
+        .nos-vis.vis{opacity:1;transform:translateX(0)}
+        .nos-photo{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(18%) brightness(.82);border:1px solid var(--border);display:block}
+        .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:1px}
+        .stat-card{background:var(--card);padding:1.4rem;display:flex;flex-direction:column;gap:.25rem}
+        .stat-card.acc{background:linear-gradient(135deg,#19140e,#1e1909)}
+        .stat-n{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:700;color:var(--gold);line-height:1}
+        .stat-l{font-size:.75rem;color:var(--muted)}
+
+        /* GALERIA */
+        .galeria{padding:7.5rem 0;background:var(--bg2)}
+        .galeria-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+        .gal-item{position:relative;overflow:hidden;opacity:0;transform:scale(.95);transition:opacity .7s,transform .7s}
+        .gal-item.vis{opacity:1;transform:scale(1)}
+        .gal-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:brightness(.62) saturate(.75);transition:filter .5s,transform .6s}
+        .gal-item:hover img{filter:brightness(.82) saturate(1);transform:scale(1.06)}
+        .gal-cap{position:absolute;bottom:0;left:0;right:0;padding:1.4rem 1.1rem 1.1rem;background:linear-gradient(to top,rgba(8,12,20,.96),transparent)}
+        .gal-cap strong{display:block;font-size:.83rem;font-weight:600;color:var(--white);margin-bottom:.18rem}
+        .gal-cap span{font-size:.72rem;color:var(--muted)}
+
+        /* CONTACTO */
+        .contacto{padding:7.5rem 0;background:var(--bg)}
+        .form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+        .form-l{opacity:0;transform:translateX(-28px);transition:opacity .8s,transform .8s}
+        .form-l.vis{opacity:1;transform:translateX(0)}
+        .form-l h2{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--white);line-height:1.18;margin:1rem 0 1.1rem}
+        .form-l > p{color:var(--muted);font-size:.88rem;line-height:1.75;margin-bottom:1.9rem}
+        .form-promise{display:flex;flex-direction:column;gap:.75rem}
+        .fp{display:flex;align-items:center;gap:.7rem;font-size:.83rem;color:var(--muted)}
+        .form-r{opacity:0;transform:translateX(28px);transition:opacity .8s .18s,transform .8s .18s}
+        .form-r.vis{opacity:1;transform:translateX(0)}
+        form{display:flex;flex-direction:column;gap:1.1rem}
+        .fg{display:flex;flex-direction:column;gap:.45rem}
+        .fg label{font-size:.73rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+        .fg input,.fg select{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:var(--white);font-family:'Inter',sans-serif;font-size:.88rem;padding:.72rem 1rem;outline:none;width:100%;transition:border-color .3s}
+        .fg input:focus,.fg select:focus{border-color:var(--gold-d)}
+        .fg select{appearance:none;cursor:pointer}
+        .fg select option{background:#111827;color:var(--white)}
+        .fg input::placeholder{color:rgba(138,134,128,.45)}
+        .cta-form{display:flex;align-items:center;justify-content:center;gap:.55rem;background:var(--gold);color:var(--bg);border:none;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 2rem;cursor:pointer;transition:all .3s;width:100%;margin-top:.4rem}
+        .cta-form:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,168,76,.25)}
+
+        .form-map{margin-top:2rem;border:1px solid var(--border);overflow:hidden;position:relative}
+        .form-map iframe{width:100%;height:240px;display:block;filter:grayscale(25%) contrast(1.05) brightness(.85)}
+        .form-map-label{position:absolute;top:.7rem;left:.7rem;background:var(--gold);color:var(--bg);font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .65rem;pointer-events:none;z-index:2}
+        .form-map-link{display:block;text-align:center;padding:.6rem;background:rgba(201,168,76,.07);border-top:1px solid var(--border);font-size:.72rem;color:var(--gold);letter-spacing:.05em;text-decoration:none;transition:background .3s}
+        .form-map-link:hover{background:rgba(201,168,76,.13)}
+
+        /* FOOTER */
+        footer{background:#050810;border-top:1px solid var(--border)}
+        .footer-in{display:flex;align-items:flex-start;justify-content:space-between;gap:3rem;padding:3.8rem 0 2.8rem;flex-wrap:wrap}
+        .footer-brand{max-width:260px}
+        .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:.9rem}
+        .footer-brand p{font-size:.8rem;color:var(--muted);line-height:1.75}
+        .footer-col-title{display:block;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;opacity:.8}
+        .footer-links{display:flex;flex-direction:column;gap:.75rem}
+        .footer-links a{font-size:.8rem;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .3s}
+        .footer-links a:hover{color:var(--gold)}
+        .footer-social{display:flex;flex-direction:column}
+        .social-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+        .social-link{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:color .3s,border-color .3s,background .3s}
+        .social-link:hover{color:var(--gold);border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.07)}
+        .footer-social-note{font-size:.76rem;color:var(--muted);line-height:1.65}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding:1.2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+        .footer-bottom p{font-size:.72rem;color:rgba(138,134,128,.4)}
+        .footer-credit{font-size:.68rem;color:rgba(138,134,128,.35);letter-spacing:.04em;white-space:nowrap}
+        .footer-credit a{color:rgba(201,168,76,.5);text-decoration:none;transition:color .3s;font-weight:500}
+        .footer-credit a:hover{color:var(--gold)}
+
+        /* WHATSAPP */
+        .wa-float{position:fixed;bottom:1.8rem;right:1.8rem;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:200;box-shadow:0 4px 18px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}
+        .wa-float:hover{transform:scale(1.1);box-shadow:0 8px 26px rgba(37,211,102,.5)}
+        .wa-float img{width:30px;height:30px}
+
+        /* ANIMATIONS */
+        @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeIn{to{opacity:1}}
+        @keyframes scrollPulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.35;transform:scaleY(.55)}}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+        /* ── RESPONSIVE: TABLET ≤960px ── */
+        @media(max-width:960px){
+            /* Nav */
+            .nav-links,.btn-nav{display:none}
+            .menu-toggle{display:block}
+            /* Hero */
+            .hero-map-panel{display:none}
+            .hero-inner{grid-template-columns:1fr;padding:90px 6% 3rem}
+            .hero-content{text-align:center}
+            .hero-sub{margin:0 auto 2.4rem}
+            .hero-actions{justify-content:center}
+            .hero-ov{background:linear-gradient(to bottom,rgba(8,12,20,.9) 0%,rgba(8,12,20,.78) 100%)}
+            /* Secciones — reduce padding */
+            .servicios,.nosotros,.galeria,.contacto{padding:5rem 0}
+            .bancos{padding:3.5rem 0}
+            .proceso{padding:5.5rem 0}
+            .section-hd{margin-bottom:2.6rem}
+            /* Grids */
+            .servicios-grid{grid-template-columns:1fr}
+            .proceso-cards{grid-template-columns:1fr}
+            .nosotros-grid{grid-template-columns:1fr;gap:2.8rem}
+            .nos-txt{transform:translateY(28px)}
+            .nos-vis{transform:translateY(28px)}
+            .galeria-grid{grid-template-columns:1fr 1fr}
+            .form-wrap{grid-template-columns:1fr;gap:2.8rem}
+            /* Footer */
+            .footer-in{gap:2rem;padding:3rem 0 2rem}
+        }
+
+        /* ── RESPONSIVE: MÓVIL ≤600px ── */
+        @media(max-width:600px){
+            /* Hero */
+            .hero{min-height:100svh}
+            .hero-inner{padding:80px 5% 2.5rem}
+            h1{font-size:clamp(2.1rem,8.5vw,3rem)}
+            .hero-badge{font-size:.58rem;letter-spacing:.14em;padding:.35rem .85rem}
+            .hero-sub{font-size:.88rem;max-width:100%}
+            .cta-main{font-size:.78rem;padding:.82rem 1.4rem;width:100%;justify-content:center}
+            .cta-ghost{font-size:.76rem}
+            .scroll-hint{display:none}
+            /* Overlay uniforme en móvil */
+            .hero-ov{background:rgba(8,12,20,.85)}
+            /* Alerta */
+            .alerta{padding:1rem 5%}
+            .alerta-inner{gap:.9rem;flex-direction:column;align-items:flex-start}
+            .alerta p{min-width:0;font-size:.82rem}
+            .cta-alerta{width:100%;text-align:center;padding:.7rem 1rem}
+            /* Shared */
+            .section-hd{margin-bottom:1.8rem}
+            .section-hd h2{font-size:clamp(1.65rem,7vw,2.2rem)}
+            .section-hd p{font-size:.88rem}
+            /* Servicios */
+            .servicios{padding:3.8rem 0}
+            .scard-body{padding:1.4rem 1.4rem 1.6rem}
+            .sc-num{font-size:2.4rem}
+            /* Bancos */
+            .bancos{padding:3rem 0}
+            .bancos-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
+            .banco{padding:1rem .8rem;gap:.5rem}
+            .banco-logo{height:58px;padding:.5rem}
+            .banco-logo img{width:42px;height:42px}
+            .banco span{font-size:.66rem}
+            /* Proceso */
+            .proceso{padding:4rem 0}
+            .pstep{padding:2rem 1.5rem 1.8rem}
+            .pstep-num{font-size:7rem}
+            /* Nosotros */
+            .nosotros{padding:3.8rem 0}
+            .nos-txt h2{font-size:clamp(1.6rem,7vw,2.1rem)}
+            .ventajas{gap:.9rem}
+            /* Galeria */
+            .galeria{padding:3.8rem 0}
+            .galeria-grid{grid-template-columns:1fr}
+            /* Contacto */
+            .contacto{padding:3.8rem 0}
+            .form-l h2{font-size:1.85rem}
+            /* Previene auto-zoom en iOS (mínimo 16px) */
+            .fg input,.fg select{font-size:1rem;padding:.75rem .9rem}
+            .cta-form{font-size:.78rem;padding:.9rem 1rem}
+            /* Footer */
+            .footer-in{flex-direction:column;gap:1.8rem;padding:2.5rem 0 1.5rem}
+            .footer-brand{max-width:100%}
+            .footer-links,.footer-social{width:100%}
+            .footer-social-note{font-size:.74rem}
+            .footer-bottom{flex-direction:column;align-items:center;text-align:center;gap:.4rem;padding:.9rem 5%}
+            .footer-credit{white-space:normal;text-align:center}
+            /* WhatsApp float */
+            .wa-float{bottom:1rem;right:1rem;width:50px;height:50px}
+            .wa-float img{width:26px;height:26px}
+        }
+
+        /* ── RESPONSIVE: MÓVIL PEQUEÑO ≤390px ── */
+        @media(max-width:390px){
+            .hero-inner{padding:75px 4% 2rem}
+            h1{font-size:2rem}
+            .bancos-grid{grid-template-columns:repeat(2,1fr)}
+            .stats-grid{grid-template-columns:1fr 1fr}
+            .pstep{padding:1.8rem 1.2rem 1.6rem}
+        }
+    </style>
+</head>
+<body>
+
+<a href="https://wa.me/573XXXXXXXXX" class="wa-float" title="Escríbenos por WhatsApp" target="_blank" rel="noopener">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<header id="header">
+    <nav>
+        <div class="logo">
+            <span class="logo-vv">V&amp;V</span>
+            <span class="logo-text">ASOCIADOS</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#soluciones">Servicios</a></li>
+            <li><a href="#bancos">Entidades</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <button class="btn-nav" onclick="scrollForm()">Consulta gratis</button>
+        <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+    </nav>
+    <ul class="nav-mobile" id="nav-mobile">
+        <li><a href="#soluciones" onclick="closeMobile()">Servicios</a></li>
+        <li><a href="#bancos" onclick="closeMobile()">Entidades</a></li>
+        <li><a href="#proceso" onclick="closeMobile()">Proceso</a></li>
+        <li><a href="#nosotros" onclick="closeMobile()">Nosotros</a></li>
+        <li><a href="#contacto" onclick="closeMobile()">Contacto</a></li>
+    </ul>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-ov"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">Abogados Especializados &middot; Colombia</div>
+                <h1>Tu vehículo tiene<br><em>defensa legal.</em></h1>
+                <p class="hero-sub">Cuando el banco actúa, nosotros respondemos. Defiende tu patrimonio con estrategia jurídica comprobada.</p>
+                <div class="hero-actions">
+                    <button class="cta-main" onclick="scrollForm()">
+                        Evalúa tu caso gratis
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <a href="#proceso" class="cta-ghost">¿Cómo funciona?</a>
+                </div>
+            </div>
+            <div class="hero-map-panel">
+                <div class="hero-map-head">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Nuestra oficina &mdash; Bogotá, Colombia
+                </div>
+                <iframe
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-74.1200%2C4.6000%2C-74.0300%2C4.6900&layer=mapnik&marker=4.6482%2C-74.0777"
+                    style="border:0" allowfullscreen="" loading="lazy"
+                    title="Ubicación Villamizar &amp; Velandia Asociados">
+                </iframe>
+                <a class="hero-map-foot" href="https://www.google.com/maps/search/Bogot%C3%A1+Colombia" target="_blank" rel="noopener">Ver en Google Maps ↗</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Desplázate</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ALERTA -->
+    <section class="alerta">
+        <div class="alerta-inner">
+            <div class="alerta-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <p><strong>Si recibiste una orden de aprehensión,</strong> cada hora cuenta. No entregues tu vehículo sin consultar primero — tienes derechos que pocas personas conocen.</p>
+            <button class="cta-alerta" onclick="scrollForm()">Actuar ahora</button>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="servicios" id="soluciones">
+        <div class="container">
+            <div class="section-hd">
+                <span class="section-tag">Nuestros Servicios</span>
+                <h2>Tres vías legales para protegerte</h2>
+                <p>Diseñadas según tu situación particular. Sin soluciones genéricas.</p>
+            </div>
+            <div class="servicios-grid">
+
+                <div class="scard">
+                    <img class="scard-img" loading="lazy"
+                         src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?auto=format&fit=crop&w=700&q=75"
+                         alt="Columnas del palacio de justicia — defensa legal vehicular">
+                    <div class="scard-body">
+                        <div class="sc-num">01</div>
+                        <div class="sc-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>Defensa Técnica</h3>
+                        <p>Identificamos errores y vicios procesales de las entidades financieras para suspender o demorar la aprehensión legalmente.</p>
+                        <div class="sc-line"></div>
+                    </div>
+                </div>
+
+                <div class="scard feat">
+                    <img class="scard-img" loading="lazy"
+                         src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=700&q=75"
+                         alt="Llaves de vehículo — compra con orden de aprehensión">
+                    <div class="scard-body">
+                        <div class="sc-num">02</div>
+                        <div class="sc-feat-badge">Más solicitado</div>
+                        <div class="sc-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+                        </div>
+                        <h3>Compra de Vehículo</h3>
+                        <p>Adquirimos tu vehículo con orden de aprehensión a un precio justo, liberándote de la deuda y la presión bancaria de forma inmediata.</p>
+                        <div class="sc-line"></div>
+                    </div>
+                </div>
+
+                <div class="scard">
+                    <img class="scard-img" loading="lazy"
+                         src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=75"
+                         alt="Firma de documentos legales — proceso de insolvencia">
+                    <div class="scard-body">
+                        <div class="sc-num">03</div>
+                        <div class="sc-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </div>
+                        <h3>Proceso de Insolvencia</h3>
+                        <p>Iniciamos un proceso formal de insolvencia para reestructurar tus deudas bajo protección legal vigente en Colombia.</p>
+                        <div class="sc-line"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ENTIDADES BANCARIAS -->
+    <section class="bancos" id="bancos">
+        <div class="container">
+            <div class="section-hd">
+                <span class="section-tag">Negociación Directa</span>
+                <h2>Tratamos directamente con tu banco</h2>
+                <p>Gestionamos acuerdos, quitas y reestructuraciones de deuda vehicular con las principales entidades financieras de Colombia.</p>
+            </div>
+            <div class="bancos-grid">
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="data:image/svg+xml;charset=UTF-8,<svg viewBox='0 0 120 60' xmlns='http://www.w3.org/2000/svg'><rect width='120' height='60' fill='%23FFBC00' rx='6'/><text x='60' y='42' font-family='Arial Black,Arial' font-size='36' font-weight='900' text-anchor='middle' fill='%23111'>B</text></svg>" alt="Bancolombia">
+                        <span class="banco-fb">Bancolombia</span>
+                    </div>
+                    <span>Bancolombia</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="https://www.google.com/s2/favicons?domain=davivienda.com&sz=128" alt="Davivienda" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='block'">
+                        <span class="banco-fb">Davivienda</span>
+                    </div>
+                    <span>Davivienda</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="https://www.google.com/s2/favicons?domain=bancodebogota.com&sz=128" alt="Banco de Bogotá" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='block'">
+                        <span class="banco-fb">Banco de Bogotá</span>
+                    </div>
+                    <span>Banco de Bogotá</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="data:image/svg+xml;charset=UTF-8,<svg viewBox='0 0 120 60' xmlns='http://www.w3.org/2000/svg'><rect width='120' height='60' fill='%23EC111A' rx='6'/><text x='60' y='27' font-family='Arial,sans-serif' font-size='12' font-weight='800' text-anchor='middle' fill='white'>SCOTIABANK</text><text x='60' y='45' font-family='Arial,sans-serif' font-size='10' font-weight='600' text-anchor='middle' fill='white'>COLPATRIA</text></svg>" alt="Scotiabank Colpatria">
+                        <span class="banco-fb">Scotiabank</span>
+                    </div>
+                    <span>Scotiabank Colpatria</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="https://www.google.com/s2/favicons?domain=avvillas.com.co&sz=128" alt="Banco AV Villas" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='block'">
+                        <span class="banco-fb">AV Villas</span>
+                    </div>
+                    <span>Banco AV Villas</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="data:image/svg+xml;charset=UTF-8,<svg viewBox='0 0 120 60' xmlns='http://www.w3.org/2000/svg'><rect width='120' height='60' fill='%23003DA5' rx='6'/><text x='60' y='28' font-family='Arial,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='white'>BANCO</text><text x='60' y='46' font-family='Arial,sans-serif' font-size='13' font-weight='600' text-anchor='middle' fill='white'>POPULAR</text></svg>" alt="Banco Popular">
+                        <span class="banco-fb">Banco Popular</span>
+                    </div>
+                    <span>Banco Popular</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="data:image/svg+xml;charset=UTF-8,<svg viewBox='0 0 120 60' xmlns='http://www.w3.org/2000/svg'><rect width='120' height='60' fill='%23006B3C' rx='6'/><text x='60' y='28' font-family='Arial,sans-serif' font-size='11' font-weight='700' text-anchor='middle' fill='white'>BANCO</text><text x='60' y='46' font-family='Arial,sans-serif' font-size='13' font-weight='800' text-anchor='middle' fill='white'>PICHINCHA</text></svg>" alt="Banco Pichincha">
+                        <span class="banco-fb">Banco Pichincha</span>
+                    </div>
+                    <span>Banco Pichincha</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="https://www.google.com/s2/favicons?domain=bancocajasocial.com&sz=128" alt="Banco Caja Social" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='block'">
+                        <span class="banco-fb">Caja Social</span>
+                    </div>
+                    <span>Banco Caja Social</span>
+                </div>
+                <div class="banco">
+                    <div class="banco-logo">
+                        <img src="data:image/svg+xml;charset=UTF-8,<svg viewBox='0 0 120 60' xmlns='http://www.w3.org/2000/svg'><rect width='120' height='60' fill='%23EC0000' rx='6'/><text x='60' y='28' font-family='Arial,sans-serif' font-size='14' font-weight='800' text-anchor='middle' fill='white'>SANTANDER</text><text x='60' y='46' font-family='Arial,sans-serif' font-size='10' font-weight='500' text-anchor='middle' fill='rgba(255,255,255,.8)'>COLOMBIA</text></svg>" alt="Santander Colombia">
+                        <span class="banco-fb">Santander</span>
+                    </div>
+                    <span>Santander Colombia</span>
+                </div>
+            </div>
+            <p class="bancos-note">Negociamos directamente con estas y otras entidades financieras. Contáctanos para verificar la tuya.</p>
+        </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="proceso" id="proceso">
+        <div class="proceso-bg"></div>
+        <div class="container" style="position:relative;z-index:2">
+            <div class="section-hd light">
+                <span class="section-tag">Cómo funciona</span>
+                <h2>Rápido, simple y confidencial</h2>
+                <p>En menos de 24 horas sabes cuál es tu mejor opción legal.</p>
+            </div>
+            <div class="proceso-cards">
+
+                <div class="pstep">
+                    <div class="pstep-num">01</div>
+                    <div class="pstep-tag">Paso 01</div>
+                    <div class="pstep-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Cuéntanos tu caso</h3>
+                    <p class="pstep-desc">Llena el formulario o escríbenos directamente por WhatsApp. Solo necesitamos los datos básicos de tu vehículo, la entidad bancaria y tu situación actual.</p>
+                    <div class="pstep-footer">
+                        <span class="pstep-footer-dot"></span>
+                        Tarda solo <em>&nbsp;3 minutos</em>
+                    </div>
+                </div>
+
+                <div class="pstep">
+                    <div class="pstep-num">02</div>
+                    <div class="pstep-tag">Paso 02</div>
+                    <div class="pstep-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                            <path d="M11 8v6M8 11h6"/>
+                        </svg>
+                    </div>
+                    <h3>Evaluación gratuita</h3>
+                    <p class="pstep-desc">Un abogado especializado analiza tu expediente, identifica las opciones legales disponibles y te presenta un plan de acción claro. Sin costos ni compromisos.</p>
+                    <div class="pstep-footer">
+                        <span class="pstep-footer-dot"></span>
+                        Respuesta en <em>&nbsp;menos de 24h</em>
+                    </div>
+                </div>
+
+                <div class="pstep">
+                    <div class="pstep-num">03</div>
+                    <div class="pstep-tag">Paso 03</div>
+                    <div class="pstep-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </div>
+                    <h3>Actuamos de inmediato</h3>
+                    <p class="pstep-desc">Ejecutamos la estrategia legal elegida: defensa técnica, negociación bancaria o inicio del proceso de insolvencia. Tú solo esperas los resultados.</p>
+                    <div class="pstep-footer">
+                        <span class="pstep-footer-dot"></span>
+                        Acción <em>&nbsp;el mismo día</em>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+        <div class="container nosotros-grid">
+            <div class="nos-txt">
+                <span class="section-tag">Por qué elegirnos</span>
+                <h2>Abogados que conocen el sistema financiero por dentro</h2>
+                <p>Llevamos más de una década estudiando cada cláusula, cada proceso y cada vacío legal que los bancos usan en tu contra. Eso nos da una ventaja real.</p>
+                <ul class="ventajas">
+                    <li><div class="v-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Consulta inicial gratuita</strong><span>Sin compromisos. Sin letra pequeña.</span></div></li>
+                    <li><div class="v-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Atención 24/7 por WhatsApp</strong><span>Respondemos cuando más lo necesitas.</span></div></li>
+                    <li><div class="v-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Honorarios por resultados</strong><span>Solo cobramos cuando ganamos tu caso.</span></div></li>
+                    <li><div class="v-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Cobertura nacional</strong><span>Atendemos en todo el territorio colombiano.</span></div></li>
+                </ul>
+            </div>
+            <div class="nos-vis">
+                <img class="nos-photo" loading="lazy"
+                     src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=900&q=80"
+                     alt="Equipo de abogados Villamizar &amp; Velandia en reunión">
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="stat-n" data-target="500" data-prefix="+">+0</span><span class="stat-l">Casos resueltos exitosamente</span></div>
+                    <div class="stat-card acc"><span class="stat-n" data-target="95" data-suffix="%">0%</span><span class="stat-l">Tasa de éxito comprobada</span></div>
+                    <div class="stat-card"><span class="stat-n" data-target="10" data-suffix="+">0+</span><span class="stat-l">Años de experiencia jurídica</span></div>
+                    <div class="stat-card"><span class="stat-n" data-target="24" data-suffix="h">0h</span><span class="stat-l">Tiempo máximo de respuesta</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="galeria" id="galeria">
+        <div class="container">
+            <div class="section-hd">
+                <span class="section-tag">Áreas de práctica</span>
+                <h2>Defensa integral del deudor vehicular</h2>
+                <p>Actuamos en cada etapa del proceso de cobro bancario.</p>
+            </div>
+            <div class="galeria-grid">
+                <div class="gal-item">
+                    <img loading="lazy"
+                         src="https://images.unsplash.com/photo-1692970056104-6487775297e8?auto=format&fit=crop&w=800&q=75"
+                         alt="Auto compacto en carretera — deuda vehicular Colombia">
+                    <div class="gal-cap">
+                        <strong>Deudas vehiculares</strong>
+                        <span>Órdenes de aprehensión · Moras · Inmovilizaciones</span>
+                    </div>
+                </div>
+                <div class="gal-item">
+                    <img loading="lazy"
+                         src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=75"
+                         alt="Negociación bancaria — acuerdos de pago">
+                    <div class="gal-cap">
+                        <strong>Negociación con entidades</strong>
+                        <span>Acuerdos de pago · Quitas · Reestructuraciones</span>
+                    </div>
+                </div>
+                <div class="gal-item">
+                    <img loading="lazy"
+                         src="https://images.unsplash.com/photo-1512617835784-a92626c0a554?auto=format&fit=crop&w=800&q=75"
+                         alt="Persona en La Candelaria Bogotá — insolvencia personal Colombia">
+                    <div class="gal-cap">
+                        <strong>Insolvencia personal</strong>
+                        <span>Ley 1564 · Protección patrimonial · Nuevo inicio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <div class="form-wrap">
+                <div class="form-l">
+                    <span class="section-tag">Consulta gratuita</span>
+                    <h2>Protege tu vehículo hoy</h2>
+                    <p>Completa el formulario y un abogado especializado te contactará antes de 24 horas. Sin costos, sin compromisos.</p>
+                    <div class="form-promise">
+                        <div class="fp">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                            Información 100% confidencial
+                        </div>
+                        <div class="fp">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                            Respuesta en menos de 24h
+                        </div>
+                        <div class="fp">
+                            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                            Evaluación sin costo alguno
+                        </div>
+                    </div>
+                </div>
+                <div class="form-r">
+                    <form id="form-evaluacion">
+                        <div class="fg">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" placeholder="¿Cómo te llamas?" required>
+                        </div>
+                        <div class="fg">
+                            <label for="wa-num">Número de WhatsApp</label>
+                            <input type="tel" id="wa-num" placeholder="Ej: 300 123 4567" required>
+                        </div>
+                        <div class="fg">
+                            <label for="modelo">Vehículo (marca y modelo)</label>
+                            <input type="text" id="modelo" placeholder="Ej: Chevrolet Sail 2020">
+                        </div>
+                        <div class="fg">
+                            <label for="entidad">Entidad bancaria</label>
+                            <select id="entidad">
+                                <option value="" disabled selected>Selecciona tu banco</option>
+                                <option>Bancolombia</option>
+                                <option>Davivienda</option>
+                                <option>Banco de Bogotá</option>
+                                <option>Scotiabank Colpatria</option>
+                                <option>Banco AV Villas</option>
+                                <option>Banco Popular</option>
+                                <option>Banco Pichincha</option>
+                                <option>Banco Caja Social</option>
+                                <option>Santander Colombia</option>
+                                <option>Otra entidad</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label for="situacion">Situación actual</label>
+                            <select id="situacion" required>
+                                <option value="" disabled selected>Selecciona tu caso</option>
+                                <option value="orden de aprehensión recibida">Recibí orden de aprehensión</option>
+                                <option value="vehículo inmovilizado">Mi vehículo está inmovilizado</option>
+                                <option value="mora de 1 a 3 meses">Mora de 1 a 3 meses</option>
+                                <option value="mora de más de 3 meses">Mora de más de 3 meses</option>
+                                <option value="acuerdo de pago rechazado">Mi acuerdo de pago fue rechazado</option>
+                                <option value="quiero iniciar insolvencia">Quiero iniciar proceso de insolvencia</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="cta-form">
+                            Enviar por WhatsApp — es gratis
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-in">
+
+        <div class="footer-brand">
+            <div class="footer-logo">V&amp;V ASOCIADOS</div>
+            <p>Villamizar &amp; Velandia · Abogados especializados<br>en defensa vehicular y deuda financiera.<br>Colombia — Atención nacional.</p>
+        </div>
+
+        <div class="footer-links">
+            <span class="footer-col-title">Navegación</span>
+            <a href="#soluciones">Servicios</a>
+            <a href="#bancos">Entidades bancarias</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+
+        <div class="footer-social">
+            <span class="footer-col-title">Síguenos</span>
+            <div class="social-links">
+                <a href="#" class="social-link" title="Facebook" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="#" class="social-link" title="Instagram" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="#" class="social-link" title="LinkedIn" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="#" class="social-link" title="Twitter / X" target="_blank" rel="noopener" aria-label="Twitter X">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63z"/></svg>
+                </a>
+                <a href="#" class="social-link" title="YouTube" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.41 19.1C5.12 19.56 12 19.56 12 19.56s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95 29 29 0 0 0 .46-5.29 29 29 0 0 0-.46-5.44z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#050810"/></svg>
+                </a>
+                <a href="https://wa.me/573XXXXXXXXX" class="social-link" title="WhatsApp" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.1 1.51 5.83L.058 23.5l5.832-1.529A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.72 9.72 0 0 1-4.953-1.354l-.355-.211-3.664.96.977-3.578-.232-.368A9.72 9.72 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+                </a>
+            </div>
+            <p class="footer-social-note">Atención las 24 horas<br>por WhatsApp y redes sociales.</p>
+        </div>
+
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Villamizar &amp; Velandia Asociados. Todos los derechos reservados.</p>
+        <span class="footer-credit">Diseñada y desarrollada por <a href="#" target="_blank" rel="noopener">Conecta Engine</a></span>
+    </div>
+</footer>
+
+<script>
+// Header scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// Mobile menu
+document.getElementById('menu-toggle').addEventListener('click', () => {
+    document.getElementById('nav-mobile').classList.toggle('open');
+});
+function closeMobile() {
+    document.getElementById('nav-mobile').classList.remove('open');
+}
+
+// Scroll to form
+function scrollForm() {
+    document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Parallax hero
+const heroBg = document.getElementById('hero-bg');
+window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight * 1.2) {
+        heroBg.style.transform = 'scale(1.12) translateY(' + (window.scrollY * 0.28) + 'px)';
+    }
+}, { passive: true });
+
+// Intersection Observer — reveal
+const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('vis');
+            obs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.14 });
+
+// Stagger by sibling index within parent
+function observeStagger(selector, baseDelay) {
+    document.querySelectorAll(selector).forEach(el => {
+        const siblings = [...el.parentElement.children];
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = (idx * (baseDelay || 0.1)) + 's';
+        obs.observe(el);
+    });
+}
+
+observeStagger('.scard', 0.12);
+observeStagger('.banco', 0.06);
+observeStagger('.pstep', 0.15);
+observeStagger('.gal-item', 0.12);
+document.querySelectorAll('.nos-txt, .nos-vis, .form-l, .form-r').forEach(el => obs.observe(el));
+
+// Counter animation
+const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        let startTime = null;
+        const duration = 1700;
+        function tick(ts) {
+            if (!startTime) startTime = ts;
+            const progress = Math.min((ts - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = prefix + Math.round(eased * target) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterObs.unobserve(el);
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+// WhatsApp form submit
+document.getElementById('form-evaluacion').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nombre   = document.getElementById('nombre').value;
+    const wa       = document.getElementById('wa-num').value;
+    const modelo   = document.getElementById('modelo').value || 'No especificado';
+    const entidad  = document.getElementById('entidad').value || 'No especificada';
+    const situacion = document.getElementById('situacion').value;
+    const msg = 'Hola, soy *' + nombre + '*. Necesito asesoría jurídica.\n\n'
+        + '📱 WhatsApp: ' + wa + '\n'
+        + '🚗 Vehículo: ' + modelo + '\n'
+        + '🏦 Entidad: ' + entidad + '\n'
+        + '⚠️ Situación: ' + situacion + '\n\n'
+        + 'Por favor contáctenme para una evaluación gratuita.';
+    window.open('https://wa.me/573XXXXXXXXX?text=' + encodeURIComponent(msg), '_blank');
+});
+</script>
+</body>
+</html>
